@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AutoCare</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🚗 AutoCare</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Dashboard Heading -->
+        <section class="services">
+
+            <h2>Admin Dashboard</h2>
+            <p>Manage customer bookings and vehicle services.</p>
+
+            <!-- Summary Cards -->
+            <div class="service-container">
+
+                <div class="service-card">
+                    <h3>Total Bookings</h3>
+                    <p>{{ total_bookings }}</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Pending Bookings</h3>
+                    <p>{{ pending_bookings }}</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Confirmed Bookings</h3>
+                    <p>{{ confirmed_bookings }}</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Completed Bookings</h3>
+                    <p>{{ completed_bookings }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Customer Bookings Table -->
+        <section class="admin-bookings">
+
+            <h2>All Customer Bookings</h2>
+            <form method="GET" action="{% url 'admin_dashboard' %}">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search customer, phone or vehicle number"
+        value="{{ search_query }}"
+    >
+
+    <input
+        type="date"
+        name="booking_date"
+        value="{{ booking_date }}"
+    >
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'admin_dashboard' %}">Clear</a>
+</form>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Vehicle</th>
+                            <th>Vehicle Number</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for booking in bookings %}
+
+                        <tr>
+                            <td>#{{ booking.id }}</td>
+                            <td>{{ booking.customer_name }}</td>
+                            <td>{{ booking.phone }}</td>
+                            <td>{{ booking.vehicle_type }}</td>
+                            <td>{{ booking.vehicle_number }}</td>
+                            <td>{{ booking.service }}</td>
+                            <td>{{ booking.booking_date }}</td>
+
+                            <td>
+                                <form method="POST"
+                                    action="{% url 'update_booking_status' booking.id %}">
+
+                                    {% csrf_token %}
+
+                                    <select name="status">
+
+                                        <option value="Pending" {% if booking.status == 'Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="Confirmed" {% if booking.status == 'Confirmed' %}selected{% endif %}>
+                                            Confirmed
+                                        </option>
+
+                                        <option value="Completed" {% if booking.status == 'Completed' %}selected{% endif %}>
+                                            Completed
+                                        </option>
+
+                                        <option value="Cancelled" {% if booking.status == 'Cancelled' %}selected{% endif %}>
+                                            Cancelled
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit">Update</button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="8">No bookings found.</td>
+                        </tr>
+
+                        {% endfor %}
+                        <tr>
+    <td colspan="8">
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&booking_date={{ booking_date }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <span>
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&booking_date={{ booking_date }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+    </td>
+</tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 AutoCare. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+

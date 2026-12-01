@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AutoCare - Vehicle Service</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🚗 AutoCare</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_bookings' %}">My Bookings</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <h2>Keep Your Vehicle Running Smoothly!</h2>
+
+            <p>
+                Professional vehicle care, reliable service
+                and expert maintenance – all in one place.
+            </p>
+
+            <a href="{% url 'booking' %}">
+                <button type="button">Book Your Service</button>
+            </a>
+
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+
+            <h2>Our Services</h2>
+
+            <div class="service-container">
+
+                <div class="service-card">
+                    <h3>🔧 General Service</h3>
+                    <p>Complete vehicle inspection and maintenance.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>⚙️ Engine Repair</h3>
+                    <p>Expert engine inspection and repair services.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>🛢️ Oil Change</h3>
+                    <p>Quality engine oil replacement for better performance.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+
+            <h2>About AutoCare</h2>
+
+            <p>
+                AutoCare is a vehicle service management platform
+                designed to make vehicle maintenance simple and convenient.
+                Book services, manage your bookings and keep your vehicle
+                in excellent condition.
+            </p>
+
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+
+            <h2>Contact Us</h2>
+
+            <p>We're here to help with your vehicle service needs.</p>
+
+            <p>📍 Chennai, Tamil Nadu</p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 AutoCare. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare - Book Service</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>AutoCare</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/booking/">Book Service</a>
+    </nav>
+</header>
+
+<section class="services">
+    <h2>Book Your Vehicle Service</h2>
+    {% if success %}
+    <p style="color: green; font-weight: bold;">
+        {{ success }}
+    </p>
+{% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="customer_name" placeholder="Your Name" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <input type="text" name="vehicle_type" placeholder="Vehicle Type" required>
+        <input type="text" name="vehicle_number" placeholder="Vehicle Number" required>
+
+        <select name="service" required>
+            <option value="">Select Service</option>
+            <option value="General Service">General Service</option>
+            <option value="Engine Repair">Engine Repair</option>
+            <option value="Oil Change">Oil Change</option>
+        </select>
+
+        <input type="date" name="booking_date" required>
+
+        <button type="submit">Submit Booking</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 AutoCare. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
